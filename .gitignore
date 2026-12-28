@@ -1,0 +1,6 @@
+target/
+.idea/
+*.iml
+
+# Stubs generes a partir des fichiers .proto
+**/src/main/java/ma/formations/grpc/stubs/
