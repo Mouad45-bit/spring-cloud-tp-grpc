@@ -9,7 +9,6 @@ import java.util.List;
 import java.util.Timer;
 import java.util.TimerTask;
 
-
 public class CalculatorService extends CalculatorServiceGrpc.CalculatorServiceImplBase {
 
     @Override
@@ -30,7 +29,6 @@ public class CalculatorService extends CalculatorServiceGrpc.CalculatorServiceIm
     public void getOperationStream(Calculator.ServerStreamRequest request, StreamObserver<Calculator.ServerStreamResponse> responseObserver) {
         double a = request.getA();
         double b = request.getB();
-
 
         Timer timer = new Timer();
         timer.schedule(new TimerTask() {
@@ -70,7 +68,6 @@ public class CalculatorService extends CalculatorServiceGrpc.CalculatorServiceIm
                     type = "No operation is performed by the server";
                 }
 
-
                 Calculator.ServerStreamResponse response = Calculator.
                         ServerStreamResponse.
                         newBuilder().
@@ -86,7 +83,6 @@ public class CalculatorService extends CalculatorServiceGrpc.CalculatorServiceIm
                     responseObserver.onCompleted();
                     timer.cancel();
                 }
-
 
             }
         }, 1000, 1000);
