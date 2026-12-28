@@ -4,6 +4,8 @@ import io.grpc.stub.StreamObserver;
 import ma.formations.grpc.stubs.Calculator;
 import ma.formations.grpc.stubs.CalculatorServiceGrpc;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Timer;
 import java.util.TimerTask;
 
@@ -89,5 +91,37 @@ public class CalculatorService extends CalculatorServiceGrpc.CalculatorServiceIm
             }
         }, 1000, 1000);
 
+    }
+
+    @Override
+    public StreamObserver<Calculator.ClientStreamRequest> performStream(StreamObserver<Calculator.ClientStreamResponse> responseObserver) {
+        return new StreamObserver<Calculator.ClientStreamRequest>() {
+            final List<Double> receivedData = new ArrayList<>();
+            double result = 0;
+
+            @Override
+            public void onNext(Calculator.ClientStreamRequest operationRequest) {
+
+                result += operationRequest.getA();
+                receivedData.add(operationRequest.getA());
+            }
+
+            @Override
+            public void onError(Throwable throwable) {
+                throwable.printStackTrace();
+
+            }
+
+            @Override
+            public void onCompleted() {
+                Calculator.ClientStreamResponse.Builder response = Calculator.ClientStreamResponse.
+                        newBuilder();
+                response.setResult(result);
+                receivedData.forEach(data -> response.addReceivedData(data));
+                responseObserver.onNext(response.build());
+                responseObserver.onCompleted();
+            }
+
+        };
     }
 }
