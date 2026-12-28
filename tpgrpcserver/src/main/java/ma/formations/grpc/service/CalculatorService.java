@@ -124,4 +124,30 @@ public class CalculatorService extends CalculatorServiceGrpc.CalculatorServiceIm
 
         };
     }
+
+    @Override
+    public StreamObserver<Calculator.BidirectionalStreamRequest> fullStream(StreamObserver<Calculator.BidirectionalStreamResponse> responseObserver) {
+        return new StreamObserver<Calculator.BidirectionalStreamRequest>() {
+            @Override
+            public void onNext(Calculator.BidirectionalStreamRequest operationRequest) {
+
+                Calculator.BidirectionalStreamResponse response = Calculator.
+                        BidirectionalStreamResponse.
+                        newBuilder().
+                        setResult(Math.pow(operationRequest.getA(), 2)).
+                        build();
+                responseObserver.onNext(response);
+            }
+
+            @Override
+            public void onError(Throwable throwable) {
+                throwable.printStackTrace();
+            }
+
+            @Override
+            public void onCompleted() {
+                responseObserver.onCompleted();
+            }
+        };
+    }
 }
